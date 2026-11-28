@@ -84,9 +84,22 @@ could change the decision.
 | Everything for development, at `http://localhost:8000` | `make dev` |
 | One app on its own | `make -C apps/<name> dev` |
 | All checks | `make test` |
+| Step-by-step workflows | `.claude/skills/` (see below) |
 
 - Docs live at the root in `docs/`, never inside an app.
 - Each app has its own design doc. Read it before working on that app.
+
+### Workflows
+
+Procedures for common tasks are Claude Code skills in `.claude/skills/`. They
+are plain Markdown, so other agents should read the matching `SKILL.md` before
+doing that task.
+
+| Skill | When |
+|---|---|
+| `verify` | Before calling any change done |
+| `add-app` | Adding a new app or service on the Pi |
+| `shared-ui` | Building UI, or changing anything in `shared/ui/` |
 
 ## Testing
 
@@ -99,13 +112,10 @@ Validate as much as makes sense before calling something done.
 - Don't test, or write code for, edge cases that will never happen in this
   studio. If you can't describe how it would come about, leave it out.
 - Test where it can break. Logic gets unit tests and the API gets the app's
-  HTTP test. Unit tests can't see URLs, the gateway, Docker builds or the
-  browser, so when a change crosses one of those, run the real thing with
-  simulated hardware and check it.
-- When people will see a change, open it and use it at phone width.
-  `make test` passing doesn't show that it works.
-- Say what you tested and how. Name what you couldn't test, such as anything
-  that only exists on the Pi, and give the human the exact steps to check it.
+  HTTP test.
+- `make test` passing doesn't show that a change works. Check it in the real
+  app as the `verify` skill describes, and say what you tested, how, and what
+  you couldn't.
 
 ## The dev environment
 
@@ -123,8 +133,8 @@ from more than the machine running it.
   browser feature works without HTTPS before relying on it.
 - Development data stays in the app's own git-ignored `./data`, and deleting
   it starts the app over.
-- Before finishing a change, check that it hasn't made any of this harder. A
-  new app has to meet all of it from the start.
+- No change may make any of this harder, and a new app has to meet all of it
+  from the start.
 
 ## One look across the apps
 

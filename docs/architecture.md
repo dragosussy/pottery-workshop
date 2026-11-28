@@ -53,6 +53,7 @@ atelier/
 ├── backup/               the daily copy of every app's data to Cloudflare R2
 ├── docs/                 all documentation
 ├── AGENTS.md             principles for developing here
+├── .claude/skills/       step-by-step workflows for AI agents
 ├── docker-compose.yml    everything that runs on the Pi
 ├── deploy.sh             builds, pushes and restarts
 ├── Makefile              checks for the whole repo
